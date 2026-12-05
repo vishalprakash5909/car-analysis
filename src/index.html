@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Buying Analysis</title>
+<link rel="stylesheet" href="css/style.css?v=202612050113">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">◈</span>
+    <div>
+      <h1>Car Buying Analysis</h1>
+      <p class="sub">Variant intel · on-road pricing · comparison · finance &amp; insurance planning</p>
+    </div>
+  </div>
+  <div class="state-picker">
+    <label>Registration state</label>
+    <select id="stateSelect">
+      <option value="UP">Uttar Pradesh (Lucknow)</option>
+      <option value="KA">Karnataka (Bengaluru)</option>
+    </select>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="browse">Browse &amp; Filter</button>
+  <button class="tab" data-tab="compare">Compare <span class="badge" id="compareCount">0</span></button>
+  <button class="tab" data-tab="plan">Buying Plan</button>
+  <button class="tab" data-tab="insurance">Insurance Plan</button>
+  <button class="tab" data-tab="upcoming">Upcoming Cars</button>
+  <button class="tab" data-tab="about">Data &amp; Sources</button>
+</nav>
+
+<main>
+
+<!-- ================= BROWSE ================= -->
+<section id="tab-browse" class="tabpanel active">
+  <button id="filterToggle" class="btn primary filter-toggle" type="button">☰ Filters</button>
+  <div id="filterBackdrop" class="backdrop"></div>
+  <div class="layout">
+    <aside class="filters">
+      <div class="filter-head">
+        <h2>Filters</h2>
+        <span><button id="clearFilters" class="linkbtn">Clear all</button> <button id="filterClose" class="linkbtn close-x" type="button">Done ✕</button></span>
+      </div>
+
+      <div class="fgroup">
+        <h3>Brands <span class="sel-count" id="brandCount"></span></h3>
+        <input type="search" id="brandSearch" class="fsearch" placeholder="Search brands…" autocomplete="off">
+        <div id="brandList" class="checklist msel"></div>
+      </div>
+
+      <div class="fgroup">
+        <h3>Car models <span class="sel-count" id="modelCount"></span></h3>
+        <input type="search" id="modelSearch" class="fsearch" placeholder="Search models…" autocomplete="off">
+        <div id="modelList" class="checklist msel"></div>
+        <p class="hint">Tick models to list only their variants. Leave empty to see everything. The model list follows the brands you tick.</p>
+      </div>
+
+      <div class="fgroup">
+        <h3>Budget (on-road, <span class="stateLabel">UP</span>)</h3>
+        <label class="range-row">Max ₹<output id="budgetOut">40.0</output> L</label>
+        <input type="range" id="budgetMax" min="5" max="40" step="0.5" value="40">
+      </div>
+
+      <div class="fgroup">
+        <h3>Fuel type</h3>
+        <div id="fuelFilters" class="chips"></div>
+      </div>
+
+      <div class="fgroup">
+        <h3>Transmission</h3>
+        <div id="transFilters" class="chips"></div>
+      </div>
+
+      <div class="fgroup">
+        <h3>Safety (Bharat NCAP adult)</h3>
+        <div id="safetyFilters" class="chips"></div>
+      </div>
+
+      <div class="fgroup">
+        <h3>Must-have features</h3>
+        <p class="hint">Tick everything the car <em>must</em> have. Variants missing any ticked feature are hidden.</p>
+        <div id="featureFilters" class="checklist"></div>
+      </div>
+      <div class="drawer-foot"><button id="showResults" class="btn primary" type="button">Show <span id="showCount">0</span> variants</button></div>
+    </aside>
+
+    <div class="results">
+      <div class="results-head">
+        <div>
+          <h2 id="resultCount">Loading…</h2>
+          <p class="hint" id="resultHint"></p>
+        </div>
+        <input type="search" id="quickSearch" class="fsearch quick" placeholder="Search any brand, model or variant…" autocomplete="off">
+        <div class="sortbox">
+          <label>Sort</label>
+          <select id="sortSelect">
+            <option value="price-asc">Price: low → high</option>
+            <option value="price-desc">Price: high → low</option>
+            <option value="mileage-desc">Mileage: best first</option>
+            <option value="safety-desc">Safety: best first</option>
+            <option value="value-desc">Value score: best first</option>
+          </select>
+        </div>
+      </div>
+      <div id="carList" class="carlist"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section id="tab-compare" class="tabpanel">
+  <div id="compareEmpty" class="empty">
+    <h2>Pick 2 or 3 variants to compare</h2>
+    <p>Go to <strong>Browse &amp; Filter</strong> and hit <em>Compare</em> on any variant. Once you have 2 or 3 selected, this tab gives you a full spec-by-spec breakdown plus a recommendation on which one actually deserves your money.</p>
+  </div>
+  <div id="compareContent"></div>
+</section>
+
+<!-- ================= BUYING PLAN ================= -->
+<section id="tab-plan" class="tabpanel">
+  <div id="planEmpty" class="empty">
+    <h2>No car selected</h2>
+    <p>Choose <em>Buying Plan</em> on any variant in <strong>Browse &amp; Filter</strong> to build a down-payment / EMI / tenure plan for it.</p>
+  </div>
+  <div id="planContent"></div>
+</section>
+
+<!-- ================= INSURANCE ================= -->
+<section id="tab-insurance" class="tabpanel">
+  <div id="insEmpty" class="empty">
+    <h2>No car selected</h2>
+    <p>Choose <em>Insurance Plan</em> on any variant in <strong>Browse &amp; Filter</strong> to build a first-year and 5-year insurance plan for it.</p>
+  </div>
+  <div id="insContent"></div>
+</section>
+
+<!-- ================= UPCOMING ================= -->
+<section id="tab-upcoming" class="tabpanel">
+  <div class="results-head">
+    <div>
+      <h2>Upcoming launches</h2>
+      <p class="hint" id="upcomingNote"></p>
+    </div>
+    <div class="sortbox">
+      <label>Show</label>
+      <select id="upcomingFilter">
+        <option value="relevant">Relevant to my shortlist</option>
+        <option value="all">Everything</option>
+        <option value="electric">Electric only</option>
+      </select>
+    </div>
+  </div>
+  <div id="upcomingList" class="upcominglist"></div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="tab-about" class="tabpanel">
+  <div class="prose" id="aboutContent"></div>
+</section>
+
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script src="data/cars.js?v=202612050113"></script>
+<script src="data/finance.js?v=202612050113"></script>
+<script src="data/upcoming.js?v=202612050113"></script>
+<script src="js/pricing.js?v=202612050113"></script>
+<script src="js/compare.js?v=202612050113"></script>
+<script src="js/plans.js?v=202612050113"></script>
+<script src="js/app.js?v=202612050113"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Static site served by nginx. Code in src/, config in nginx.conf. Bound to localhost; reached via the Cloudflare tunnel.
+# Docker paths use ${VOL1} (=/Volumes/Expansion), NOT /mnt/vol1.
+name: ${APP_NAME}
+
+services:
+  app:
+    image: nginx:alpine
+    container_name: ${APP_NAME}
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+    ports:
+      - "127.0.0.1:${PORT}:${PORT}"
+    volumes:
+      - ${VOL1}/apps/${PORT}-${APP_NAME}/src:/usr/share/nginx/html:ro
+      - ${VOL1}/apps/${PORT}-${APP_NAME}/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${VOL1}/logs/apps/${APP_NAME}:/var/log/app
+      - ${VOL1}/logs/access/${APP_NAME}:/var/log/access
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:${PORT}/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

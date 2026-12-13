@@ -490,7 +490,7 @@ function renderAbout() {
   document.getElementById("aboutContent").innerHTML = `
     <h2>What this app is</h2>
     <p>A personal car-buying analysis tool: every variant of your shortlisted cars with real ex-showroom prices, computed on-road prices for Uttar Pradesh and Karnataka, Bharat NCAP safety data, claimed mileage, a strict feature filter, a full comparison engine with an opinionated recommendation, an EMI/down-payment planner, and an insurance planner.</p>
-    <p><strong>Data generated:</strong> ${esc(d.generatedDate)}. Ask Claude to refresh any model's prices at any time.</p>
+    <p><strong>Data generated:</strong> ${esc(d.generatedDate)}. Ask Vini to refresh any model's prices at any time.</p>
 
     <h2>Read this before you trust a number</h2>
     <ul class="clean">${d.dataNotes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>

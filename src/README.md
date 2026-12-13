@@ -133,7 +133,7 @@ Value score weights (30% price, 28% safety, 24% features, 18% efficiency) live n
 
 Add another object to the `cars` array in `data/cars.js` with the same shape. Everything — listing, filters, comparison, buying plan, insurance, value scoring — picks it up automatically. No code changes.
 
-Or just ask Claude: *"add the Hyundai Creta and Kia Seltos to my car_analysis app"* — or *"refresh the Nexon prices"*.
+Or just ask Vini: *"add the Hyundai Creta and Kia Seltos to my car_analysis app"* — or *"refresh the Nexon prices"*.
 
 ---
 
